@@ -2,20 +2,25 @@
 
 Der Datensatz [Census-Income (KDD)](https://archive.ics.uci.edu/dataset/117/census+income+kdd) enthält demografische und arbeitsbezogene US-Volkszählungsdaten aus den Jahren 1994 und 1995, die von dem U.S. Census Bureau erhoben wurden. Er wird in der Informatik und im Bereich Machine Learning oft als Benchmark-Datenbank genutzt, um vorherzusagen, ob das Einkommen einer Person über oder unter 50'000 USD liegt.
 
-## 1. Bedeutung KDD
+## 1. Notebooks ausführen
+1. Umgebung installieren: `uv sync`
+2. Die Notebooks in `src/statistics_project/dataset_analysis_notebooks/` in beliebiger Reihenfolge ausführen, jedes Notebook von oben nach unten. Den UCI-Datensatz lädt die Ladezelle über `ucimlrepo` direkt aus dem Internet.
+3. Die Spalten aus Abschnitt 6 liegen fertig in `src/statistics_project/zusatzdaten/census_zusatz.csv.gz` (3.7 MB). Alle Notebooks hängen sie in der Bereinigung an. Nur NB01 (Abschnitt 5.1) erstellt diese Datei neu. Dafür lädt es beim ersten Ausführen die originalen CPS-Dateien von NBER (38 MB) in den Ordner `data/` herunter, der nicht im Repository ist.
+
+## 2. Bedeutung KDD
 KDD steht für Knowledge Discovery in Databases. Es bezeichnet den gesamthaften, wissenschaftlichen Prozess des Findens von nützlichen Mustern und Erkenntnissen in grossen Datenmengen.
 
 
 <!-- ## 1. Kontext & Zielstellung
 Der Datensatz basiert auf den Erhebungen der jährlichen demografischen Befragung des **US Census Bureau** (Current Population Survey, Jahre 1994 und 1995). Ziel der Datenanalyse bzw. des Machine-Learning-Modells ist eine **binäre Klassifikation**: Es soll vorhergesagt werden, ob das jährliche Einkommen einer Person unter oder über $50.000 liegt (`INCOME`). -->
 
-## 2. Umfang & Struktur
+## 3. Umfang & Struktur
 * **Stichprobengröße:** $N = 199.523$ Beobachtungen (Zeilen)
 * **Anzahl Merkmale:** 42 Spalten (41 Prädiktoren + 1 Zielvariable)
 * **Zielvariable (`INCOME`):** Binär (Klassen: höchstens bzw. mehr als $50.000/Jahr)
-* **Nach der Bereinigung (NB01, Abschnitt 5):** 49 Spalten, darunter 8 neue Spalten aus den originalen CPS-Daten (siehe Abschnitt 5)
+* **Nach der Bereinigung (NB01, Abschnitt 5):** 49 Spalten, darunter 8 neue Spalten aus den originalen CPS-Daten (siehe Abschnitt 6)
 
-## 3. Verwendete Spaltennamen
+## 4. Verwendete Spaltennamen
 Im Notebook werden die technischen UCI-Spaltennamen in verständlichere englische Namen umbenannt. Die folgenden Namen werden deshalb in der weiteren Analyse verwendet:
 
 | Ursprünglicher Name | Verwendeter Name | Bedeutung |
@@ -63,7 +68,7 @@ Im Notebook werden die technischen UCI-Spaltennamen in verständlichere englisch
 | `year` | `YEAR` | Erhebungsjahr |
 | `income` | `INCOME` | Einkommensklasse |
 
-## 4. Inhaltliche Kategorisierung der Features
+## 5. Inhaltliche Kategorisierung der Features
 Die 41 Prädiktoren lassen sich inhaltlich in folgende Themenblöcke unterteilen:
 
 * **Demografie & Herkunft:** Alter (`AGE`), Geschlecht (`SEX`), Ethnie/Rasse (`RACE`), hispanische Herkunft (`HISPANIC_ORIGIN`), Staatsbürgerschaft (`CITIZENSHIP`) und Geburtsländer (`BIRTH_COUNTRY_SELF`, `BIRTH_COUNTRY_FATHER`, `BIRTH_COUNTRY_MOTHER`).
@@ -73,7 +78,7 @@ Die 41 Prädiktoren lassen sich inhaltlich in folgende Themenblöcke unterteilen
 * **Migration:** Wohnsitz im Vorjahr (`SAME_HOUSE_1YR`), Migrationscodes (`MIGRATION_MSA`, `MIGRATION_REG`, `MIGRATION_WITHIN_REG`, `MIGRATION_SUNBELT`) sowie vorherige Region und Bundesstaat (`PREV_REGION`, `PREV_STATE`).
 * **Veteranenstatus:** Fragebogen und Leistungen für Veteranen (`VET_QUESTIONNAIRE`, `VETERANS_BENEFITS`).
 
-## 5. Zusätzliche Spalten aus den originalen CPS-Daten
+## 6. Zusätzliche Spalten aus den originalen CPS-Daten
 Der UCI-Datensatz ist ein Auszug aus dem March Current Population Survey (CPS) 1994 und 1995. In NB01 (Abschnitt 5.1) ordnen wir jede UCI-Zeile der passenden Person in den originalen CPS-Dateien von [NBER](https://www.nber.org/research/data/current-population-survey-cps-supplements-annual-demographic-file) zu und übernehmen von dort folgende Spalten. Für 99.88 % der Zeilen lässt sich das exakte Einkommen eindeutig bestimmen, und es passt bei allen zur Einkommensklasse aus `INCOME`.
 
 | Neue Spalte | Bedeutung | Original |
@@ -88,8 +93,3 @@ Der UCI-Datensatz ist ein Auszug aus dem March Current Population Survey (CPS) 1
 | `METRO` | Wohnort in einer Metropolregion oder nicht | `HMSA-R` |
 
 Einkommen und Arbeitszeit beziehen sich auf das Vorjahr der Befragung (`YEAR` = 94 heisst Einkommen aus 1993).
-
-## 6. Notebooks ausführen
-1. Umgebung installieren: `uv sync`
-2. Die Notebooks in `src/statistics_project/dataset_analysis_notebooks/` der Reihe nach ausführen. Den UCI-Datensatz lädt die Ladezelle über `ucimlrepo` direkt aus dem Internet.
-3. Die Spalten aus Abschnitt 5 liegen fertig in `src/statistics_project/zusatzdaten/census_zusatz.csv.gz` (3.7 MB). Alle Notebooks hängen sie in der Bereinigung an. Nur NB01 (Abschnitt 5.1) erstellt diese Datei neu. Dafür lädt es beim ersten Ausführen die originalen CPS-Dateien von NBER (38 MB) in den Ordner `data/` herunter, der nicht im Repository ist.
