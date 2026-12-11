@@ -25,12 +25,11 @@ Wiederkehrender Code ist zentral in `src/statistics_project/helpers.py` ausgelag
 | `NB02.ipynb` | Deskriptive Statistik und Verteilungsdiagnostik (VL02) |
 | `NB03.ipynb` | Robuste Verteilungsdiagnostik und Ausreisserregeln (VL03) |
 | `NB04.ipynb` | Korrelation, Zusammenhang und Drittvariablen (VL04) |
-| `Diverse_Plots_Einkommen.ipynb` | Explorative Grafiken zu Einkommen, Armut, Arbeitszeit und Lohnlücke |
 | `NB05.ipynb` | Konfidenzintervalle, Haushalts-Cluster-Bootstrap und Hypothesentests (VL06/VL07) |
 | `NB06.ipynb` | A/B-Test-Logik, Permutationstests, Effektgrössen und Experiment-Design (VL09) |
 | `NB07.ipynb` | Mehr als zwei Gruppen: Rangtests, ANOVA, Kruskal-Wallis und multiples Testen (VL10) |
 | `NB08.ipynb` | Einfache lineare Regression, Residuendiagnostik und abschnittsweise Geraden (VL10a) |
-| `Extra_Beruf_und_Familie.ipynb` | Vertiefung zu Beruf, Branche und Zivilstand: Chi-Quadrat (grosse Tabelle), Cramérs V und Untergruppen (VL11) |
+| `Zusatzanalyse_Beruf_und_Familie.ipynb` | Zusatzanalyse zu Beruf, Branche und Zivilstand: Chi-Quadrat (grosse Tabelle), Cramérs V, Korrelationstest und Untergruppen (VL11) |
 
 ## 2. Bedeutung KDD
 KDD steht für Knowledge Discovery in Databases. Es bezeichnet den gesamthaften, wissenschaftlichen Prozess des Findens von nützlichen Mustern und Erkenntnissen in grossen Datenmengen.

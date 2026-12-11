@@ -40,6 +40,10 @@ FARBE_LAND = "#85837c"        # grau: Ausserhalb Metropolregion
 FARBE_NEUTRAL = "#52514e"     # dunkelgrau: neutral
 FARBE_GRAU = FARBE_VORHER
 FARBE_VIOLETT = FARBE_NACHHER
+# Hinweis: FARBE_MEDIAN ist dasselbe Orange wie FARBE_FRAUEN. In Grafiken mit Frauen und Männern
+# heben wir andere Linien deshalb mit FARBE_NEUTRAL hervor, damit Orange nur "Frauen" bedeutet.
+
+QUELLE = "CPS März 1994 und 1995 (Einkommen 1993 und 1994)"
 
 # ---------------------------------------------------------------------------
 # Pfade & Spaltendefinitionen (relativ zum Paketordner, CWD-unabhängig)
@@ -188,6 +192,22 @@ def setup_plots() -> None:
     plt.rcParams["figure.dpi"] = 110
     plt.rcParams["axes.titlesize"] = 13
     plt.rcParams["axes.labelsize"] = 11
+
+
+def quelle(n=None, zusatz: str = "", fig=None) -> None:
+    """Schreibt Fallzahl und Datenquelle als graue Fusszeile unter die Grafik (Checkliste VL08b).
+
+    n: Zahl (wird als "n = 12'345" formatiert) oder fertiger Text, zusatz: weitere Angaben zur Datenbasis.
+    """
+    fig = fig if fig is not None else plt.gcf()
+    teile = []
+    if n is not None:
+        teile.append(n if isinstance(n, str) else f"n = {zahl(n)}")
+    if zusatz:
+        teile.append(zusatz)
+    text = ", ".join(teile)
+    text = f"{text}. Quelle: {QUELLE}" if text else f"Quelle: {QUELLE}"
+    fig.text(0.01, -0.02, text, fontsize=8, color="#555555", va="top", ha="left")
 
 
 # ---------------------------------------------------------------------------
